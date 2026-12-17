@@ -1,166 +1,402 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shahalam Khan — Operations, Escalations &amp; Workflow Automation Specialist</title>
-  <script src="https://tailwindcss.com"></script>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; }
-  </style>
-</head>
-<body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #4b5563;
+      --subtle: #6b7280;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --dark: #0f172a;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    }
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-50 bg-slate-50/90 backdrop-blur border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 font-bold text-slate-900 tracking-tight">
-        <span class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center text-sm font-bold">SK</span>
-        <span>Shahalam Khan</span>
-      </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-        <a href="#about" class="hover:text-slate-900 transition">About</a>
-        <a href="#projects" class="hover:text-slate-900 transition">Automation &amp; Tools</a>
-        <a href="#experience" class="hover:text-slate-900 transition">Experience</a>
-        <a href="#skills" class="hover:text-slate-900 transition">Skills</a>
-        <a href="#education" class="hover:text-slate-900 transition">Education</a>
-      </nav>
-      <a href="#contact" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition">
-        Get in touch
-      </a>
-    </div>
-  </header>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  <main class="max-w-5xl mx-auto px-6">
+    a { color: inherit; text-decoration: none; }
 
-    <!-- Hero Section -->
-    <section class="py-16 md:py-24 flex flex-col-reverse md:flex-row items-center justify-between gap-12">
-      <div class="flex-1 space-y-6">
-        <p class="text-sm font-semibold uppercase tracking-wider text-blue-600">Hi, I'm Shahalam Khan</p>
-        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
-          Operations, Escalations &amp; Workflow Automation Specialist
-        </h1>
-        <p class="text-lg text-slate-600 font-medium">
-          Critical Escalations · SLA &amp; SOP Compliance · Damage Claims · Process Automation
-        </p>
-        <p class="text-sm text-slate-500 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          Based in Mumbai / Thane, India · Open to Operations, Floor Management &amp; Escalation Lead roles
-        </p>
-        <div class="pt-2 flex flex-wrap gap-4">
-          <a href="#projects" class="px-5 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition">
-            View my work
-          </a>
-          <a href="#contact" class="px-5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-800 text-sm font-medium hover:bg-slate-100 transition">
-            Get in touch
-          </a>
-        </div>
-      </div>
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-      <!-- Profile Avatar Card -->
-      <div class="w-48 h-48 md:w-64 md:h-64 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 text-white flex flex-col items-center justify-center shadow-lg border border-slate-200 overflow-hidden shrink-0">
-        <img src="shahalam.jpg.jpeg" alt="Portrait of Shahalam Khan" class="w-full h-full object-cover" />
-      </div>
-    </section>
+    /* Sticky Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 250, 250, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--dark);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    nav a:hover { color: var(--text); }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      background: var(--dark);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover { background: #1e293b; transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid #d1d5db;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+    .btn-outline:hover { background: #f3f4f6; }
 
-    <!-- About & Key Stats -->
-    <section id="about" class="py-16 border-t border-slate-200 space-y-10">
-      <div class="max-w-3xl space-y-4">
-        <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">About me</p>
-        <h2 class="text-2xl md:text-3xl font-bold text-slate-900">
-          Solving complex escalations and automating daily operational bottlenecks
-        </h2>
-        <p class="text-slate-600 leading-relaxed">
-          I am a Customer Service &amp; Operations Specialist with 7+ years of experience across logistics, critical escalations, vendor onboarding, and international GCC supply chains. Currently managing Super Escalations &amp; Damage Claims at Porter, I combine high-value client resolution with custom web-based workflow tools that cut turnaround time and eliminate manual audit errors.
-        </p>
-      </div>
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+    .hero-text { flex: 1; }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(32px, 4.5vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .hero-loc {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--subtle);
+      margin-bottom: 28px;
+    }
+    .dot-live {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-      <!-- 4 Highlight Metrics -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-sm">
-          <div class="text-2xl font-bold text-slate-900">7+ yrs</div>
-          <p class="text-sm text-slate-600 mt-1">experience across India &amp; GCC operations</p>
-        </div>
-        <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-sm">
-          <div class="text-2xl font-bold text-slate-900">100%</div>
-          <p class="text-sm text-slate-600 mt-1">floor hygiene &amp; SOP audit compliance</p>
-        </div>
-        <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-sm">
-          <div class="text-2xl font-bold text-slate-900">2 Custom Tools</div>
-          <p class="text-sm text-slate-600 mt-1">built to streamline damage claim workflows</p>
-        </div>
-        <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-sm">
-          <div class="text-2xl font-bold text-slate-900">5 Languages</div>
-          <p class="text-sm text-slate-600 mt-1">English, Hindi, Marathi, Urdu &amp; Arabic</p>
-        </div>
-      </div>
-    </section>
+    .avatar-card {
+      width: 240px;
+      height: 270px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .avatar-card img {
+      width: 100%;
+      height: 226px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .avatar-caption {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
 
-    <!-- Projects & Workflow Automation -->
-    <section id="projects" class="py-16 border-t border-slate-200 space-y-8">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Selected work</p>
-        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Automation Tools &amp; Operational Initiatives</h2>
-        <p class="text-slate-600 mt-2">Custom tools and frameworks built to solve real bottlenecks on the operations floor.</p>
-      </div>
+    /* Section Base */
+    section.block {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Project 1 -->
-        <article class="p-6 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <div class="flex flex-wrap gap-2 text-xs font-medium text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md w-fit">
-              Workflow Automation · Claim Desk · TAT Reduction
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Smart Damage Claim Desk</h3>
-            <div class="flex flex-wrap gap-1.5 text-xs text-slate-500 font-mono">
-              <span class="px-2 py-0.5 bg-slate-100 rounded">HTML</span>
-              <span class="px-2 py-0.5 bg-slate-100 rounded">Web Forms</span>
-              <span class="px-2 py-0.5 bg-slate-100 rounded">SOP Automation</span>
-              <span class="px-2 py-0.5 bg-slate-100 rounded">Google Sheets</span>
-            </div>
-            <ul class="text-sm text-slate-600 space-y-2 list-disc pl-4 pt-1">
-              <li>Identified repetitive manual bottlenecks in cargo damage claim assessments at Porter.</li>
-              <li>Built a structured web-based desk interface to standardize claim validation and payout calculations.</li>
-              <li>Significantly reduced claim resolution Turnaround Time (TAT) and eliminated manual audit errors.</li>
-            </ul>
-          </div>
-          <div class="pt-2 border-t border-slate-100 text-xs font-medium text-slate-500">
-            Deployed for internal operations · Live Automation Portfolio
-          </div>
-        </article>
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .stat-label {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
 
-        <!-- Project 2 -->
-        <article class="p-6 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <div class="flex flex-wrap gap-2 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md w-fit">
-              Field Reporting · Zero Discrepancy · SOP
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Goods Damage Reporting Form</h3>
-            <div class="flex flex-wrap gap-1.5 text-xs text-slate-500 font-mono">
-              <span class="px-2 py-0.5 bg-slate-100 rounded">Web Design</span>
-              <span class="px-2 py-0.5 bg-slate-100 rounded">Process Design</span>
-              <span class="px-2 py-0.5 bg-slate-100 rounded">CRM Integration</span>
-            </div>
-            <ul class="text-sm text-slate-600 space-y-2 list-disc pl-4 pt-1">
-              <li>Designed a standardized digital reporting intake form for field operations and 3rd-party logistics teams.</li>
-              <li>Ensured mandatory evidence capture (photos, order IDs, transit logs) before escalation review.</li>
-              <li>Improved coordination across finance, legal, and operations for faster settlement closures.</li>
-            </ul>
-          </div>
-          <div class="pt-2 border-t border-slate-100 text-xs font-medium text-slate-500">
-            Internal Operations Tool · Porter
-          </div>
-        </article>
+    /* Projects Grid (Matching muzamansari.github.io/#projects) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+    .metric-strip {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 10px;
+      border-radius: 7px;
+      margin-bottom: 12px;
+    }
+    .project-card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+    }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tech-tag {
+      font-size: 12px;
+      font-weight: 500;
+      background: #f3f4f6;
+      color: #374151;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .project-card ul {
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .project-card li { margin-bottom: 7px; }
+    .project-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #f3f4f6;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--subtle);
+    }
 
-        <!-- Project 3 -->
-        <article class="p-6 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <div class="flex flex-wrap gap-2 text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md w-fit">
-              CEO Desk · Legal &amp; Consumer Grievances
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">VIP &amp; Executive Escalation Framework</h3>
-            <div class="flex flex-wrap gap-1.5 text-xs text-slate-500 font-mono">
-              <span class="px-2 py-0.5 bg-slate-100 rounded">Salesforce CRM</span>
+    /* Experience Timeline */
+    .timeline {
+      border-left: 2px solid var(--border);
+      padding-left: 24px;
+      margin-left: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .role { position: relative; }
+    .role-dot {
+      position: absolute;
+      left: -31px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+    .role-dot.past { background: #9ca3af; }
+    .role-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .role-head h3 { font-size: 18px; font-weight: 700; }
+    .role-date {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #f3f4f6;
+      color: #374151;
+    }
+    .role-org {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--subtle);
+      margin: 4px 0 10px;
+    }
+    .role ul {
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .role li { margin-bottom: 6px; }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .skill-box h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill {
+      font-size: 12.5px;
+      font-weight: 500;
+      background: #f3f4f6;
+      color: #1f2937;
+      padding: 5px 10px;
+      border-radius: 7px;
+    }
+
+    /* Education 2-Col */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .edu-col { display: flex; flex-direction: column; gap: 16px; }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .edu-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .edu-card p { font-size: 14px; color: var(--muted); }
+    .edu-card ul { padding-left: 18px; font-size: 14px; color: var(--muted); margin-top: 8px; }
+    .edu-card li { margin-bottom: 5px; }
+
+    /* Contact Dark Banner */
+    .cta-box {
+      background: var(--dark);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 44px;
+    }
